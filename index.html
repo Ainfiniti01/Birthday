@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Mom! 🎉</title>
+    <title>Happy Birthday Uncle! 🎉</title>
     <style>
         * {
             margin: 0;
@@ -322,36 +322,6 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
 
-        .photo-wrapper {
-            width: 100%;
-            height: 350px;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 60px;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .photo-wrapper::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transform: rotate(45deg);
-            animation: shine 3s infinite;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
         .photo-caption {
             padding: 20px;
             text-align: center;
@@ -362,84 +332,6 @@
             color: #2d3436;
             font-size: 18px;
             font-weight: bold;
-        }
-
-        /* Modal for photo popup */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal.active {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-            animation: zoomIn 0.4s ease;
-        }
-
-        @keyframes zoomIn {
-            from {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .modal-content img {
-            max-width: 100%;
-            max-height: 80vh;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .modal-caption {
-            background: white;
-            padding: 20px;
-            border-radius: 0 0 15px 15px;
-            text-align: center;
-        }
-
-        .modal-caption h3 {
-            color: #e17055;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .modal-caption p {
-            color: #2d3436;
-            font-size: 18px;
-            line-height: 1.6;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: -50px;
-            right: 0;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .close-modal:hover {
-            transform: scale(1.2);
         }
 
         .courtesy-text {
@@ -522,8 +414,8 @@
 
         <!-- Header -->
         <div class="header">
-            <h1>🎉 Happy Birthday Mom! 🎉</h1>
-            <p>To the most wonderful mother in the world ❤️</p>
+            <h1>🎉 Happy Birthday Uncle! 🎉</h1>
+            <p>To an amazing uncle and role model ❤️</p>
         </div>
 
         <!-- Gallery -->
@@ -535,26 +427,15 @@
 
         <!-- Message Section -->
         <div class="message-section">
-            <h2>With All My Love 💕</h2>
+            <h2>Warm Birthday Wishes 🎉</h2>
             <p>
-                Mom, you are the light of my life, my biggest supporter, and my best friend.
-                Thank you for all the love, laughter, and memories we've shared together.
-                I hope this day brings you as much joy as you bring to everyone around you.
-                Happy Birthday! I love you more than words can express. 🌹
+                Dear Uncle,  
+                I may be a little late, but I couldn’t let today pass without celebrating you.  
+                Thank you for your kindness, your guidance, and the way you always show up for family.  
+                You are truly appreciated more than words can say.  
+                I wish you good health, happiness, and many more successful years ahead.  
+                Happy Birthday, sir! 🎂
             </p>
-        </div>
-    </div>
-
-    <!-- Photo Modal -->
-    <div class="modal" id="photo-modal">
-        <div class="modal-content">
-            <span class="close-modal" id="close-modal">&times;</span>
-            <img id="modal-image" src="" alt="Photo">
-            <div class="modal-caption">
-                <h3 id="modal-title"></h3>
-                <p id="modal-description"></p>
-                <div class="courtesy-text">Courtesy from Family ❤️</div>
-            </div>
         </div>
     </div>
 
@@ -569,27 +450,7 @@
     </audio>
 
     <script>
-        // ===== MANUALLY ADD YOUR PHOTO URLs HERE =====
-        // Replace 'image1.jpg', 'image2.jpg', etc. with your actual image URLs or file paths
-        // You can use online image URLs or upload images to the same folder and reference them
-        const manualPhotos = [
-           'images/IMG_1436.JPG.jpeg',  // Photo 1
-            'images/IMG_1448.JPG.jpeg',  // Photo 2
-            'images/mom3.jpeg',  // Photo 3
-            'images/mom4.jpeg',  // Photo 4
-            'images/mom5.jpeg',  // Photo 5
-            'images/mom6.jpeg',  // Photo 6
-            'images/WhatsApp Image 2026-02-12 at 2.05.28 PM.jpeg',  // Photo 7
-            'images/WhatsApp Image 2026-02-12 at 2.05.30 PM.jpeg',  // Photo 8
-            'images/WhatsApp Image 2026-02-12 at 2.05.31 PM.jpeg',  // Photo 9
-            'images/merged-image-1770939053103.png', // Photo 10
-            'images/WhatsApp Image 2026-02-12 at 2.05.33 PM.jpeg', // Photo 11
-            'images/WhatsApp Image 2026-02-12 at 2.05.34 PM.jpeg', // Photo 12
-            'images/WhatsApp Image 2026-02-12 at 2.33.43 PM.jpeg', // Photo 13
-            'images/IMG_1540.JPG.jpeg', // Photo 14
-            'images/IMG_1672.JPG.jpeg'  // Photo 15
-        ];
-        // ============================================
+        // Message cards data
 
         // Envelope opening
         const envelope = document.getElementById('envelope');
@@ -655,96 +516,85 @@
             }, 500);
         }
 
-        // Photo data - YOU CAN CUSTOMIZE THESE MESSAGES!
-        const photoData = [
+        // Message data - YOU CAN CUSTOMIZE THESE MESSAGES!
+       const photoData = [
             {
-                title: "Our Beautiful Mom",
-                description: "Your smile lights up every room you enter. You are the heart of our family and our greatest blessing."
+                title: "An Amazing Uncle",
+                description: "You’ve always been a source of wisdom, strength, and support in our lives."
             },
             {
-                title: "A Mother's Love",
-                description: "Thank you for your endless love, patience, and wisdom. You've shaped us into who we are today."
+                title: "Grateful Always",
+                description: "Thank you for all the advice, care, and guidance you’ve given over the years."
             },
             {
-                title: "Forever Grateful",
-                description: "For all the sacrifices you've made, the late nights, and the unwavering support - we are eternally grateful."
+                title: "A True Role Model",
+                description: "Your life and values continue to inspire us to do better and be better."
             },
             {
-                title: "Our Superhero",
-                description: "You've always been our real-life superhero, solving problems and making everything better with your love."
+                title: "Strong & Respected",
+                description: "Your strength and character command respect and admiration from everyone around you."
             },
             {
-                title: "Precious Memories",
-                description: "Every moment with you is a treasure. These memories fill our hearts with joy and love."
+                title: "Family First",
+                description: "You’ve always shown what it means to truly care for and stand by family."
             },
             {
-                title: "Your Strength Inspires Us",
-                description: "Your courage and strength through every challenge inspire us to be better every day."
+                title: "Wisdom & Guidance",
+                description: "Your words carry wisdom, and your actions teach lessons we will never forget."
             },
             {
-                title: "The Best Cook",
-                description: "Your meals are made with love, and no one can ever replicate the magic you create in the kitchen."
+                title: "Good Memories",
+                description: "The moments we’ve shared with you are memories we deeply cherish."
             },
             {
                 title: "Always There",
-                description: "Through thick and thin, you've always been our rock. Your presence brings us peace and comfort."
+                description: "Through every situation, you’ve been present, supportive, and dependable."
             },
             {
-                title: "Beautiful Inside & Out",
-                description: "Your beauty radiates from within. Your kind heart and gentle spirit make you truly extraordinary."
+                title: "A Man of Honor",
+                description: "Your integrity and values make you someone we are proud to call our uncle."
             },
             {
-                title: "Our Guiding Light",
-                description: "You've guided us with your wisdom and shown us the path to kindness, love, and compassion."
+                title: "Inspiration",
+                description: "You inspire us with your hard work, resilience, and determination."
             },
             {
-                title: "Laughter & Joy",
-                description: "Your laughter is contagious and your joy is infectious. You make every day brighter."
+                title: "Joy & Laughter",
+                description: "Your presence brings smiles, laughter, and warmth to everyone around you."
             },
             {
-                title: "Best Friend",
-                description: "You're not just our mom, you're our confidant, our best friend, and our biggest cheerleader."
+                title: "Appreciation",
+                description: "We may not say it often, but we truly appreciate everything you do."
             },
             {
-                title: "Unconditional Love",
-                description: "Your love knows no bounds. You've loved us unconditionally through every phase of life."
+                title: "More Life & Blessings",
+                description: "Wishing you continued success, good health, and endless blessings."
             },
             {
-                title: "Forever Young",
-                description: "Your spirit is forever young and your energy is boundless. You're an inspiration to us all."
+                title: "Celebrating You",
+                description: "Today is all about celebrating the incredible person that you are."
             },
             {
-                title: "Happy Birthday Mom!",
-                description: "Wishing you a day as wonderful as you are. May this year bring you all the happiness you deserve!"
+                title: "Happy Birthday Uncle!",
+                description: "May this new year of your life bring you peace, happiness, and everything your heart desires."
             }
         ];
 
-        // Modal functionality
-        const modal = document.getElementById('photo-modal');
-        const modalImage = document.getElementById('modal-image');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDescription = document.getElementById('modal-description');
-        const closeModal = document.getElementById('close-modal');
+        const footerMessages = [
+            "Made with love, just for you ❤️",
+            "With love and respect ❤️",
+            "Wishing you more life and blessings 🙏",
+            "From the heart ❤️",
+            "With appreciation always 🙌",
+            "God bless you always 🤲",
+            "With gratitude and love ❤️",
+            "Celebrating you today 🎉",
+            "Much love always 💯",
+            "From all of us with love ❤️"
+        ];
 
-        function openModal(imageSrc, title, description) {
-            modal.classList.add('active');
-            modalImage.src = imageSrc;
-            modalTitle.textContent = title;
-            modalDescription.textContent = description;
-        }
-
-        closeModal.addEventListener('click', function() {
-            modal.classList.remove('active');
-        });
-
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-            }
-        });
-
-        // Create photo card
-        function createPhotoCard(imageSrc, index) {
+        // Create message-only card
+        function createPhotoCard(index) {
             const gallery = document.getElementById('gallery');
             const card = document.createElement('div');
             card.className = 'photo-card';
@@ -757,73 +607,22 @@
             };
             
             card.innerHTML = `
-                <div class="photo-wrapper">
-                    <img src="${imageSrc}" style="width: 100%; height: 100%; object-fit: cover;" alt="Mom photo ${index + 1}" onerror="this.parentElement.innerHTML='<div style=\\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:white;\\'><div style=\\'font-size:40px;\\'>📷</div><div style=\\'margin-top:10px;font-size:14px;\\'>Image not found</div><div style=\\'font-size:12px;margin-top:5px;opacity:0.8;\\'>${imageSrc}</div></div>'">
-                </div>
                 <div class="photo-caption">
                     <p>${data.title} 💝</p>
-                    <div class="courtesy-text">Courtesy from Family ❤️</div>
+                    <div style="margin-top: 10px; color: #2d3436; line-height: 1.6; font-size: 16px;">${data.description}</div>
+                    <div class="courtesy-text">${footerMessages[Math.floor(Math.random() * footerMessages.length)]}</div>
                 </div>
             `;
-            
-            // Add click event to open modal
-            const photoWrapper = card.querySelector('.photo-wrapper');
-            const photoCaption = card.querySelector('.photo-caption');
-            const img = card.querySelector('img');
-            
-            // Only add click events if image loads successfully
-            img.addEventListener('load', function() {
-                photoWrapper.addEventListener('click', function() {
-                    openModal(imageSrc, data.title, data.description);
-                });
-                
-                photoCaption.addEventListener('click', function() {
-                    openModal(imageSrc, data.title, data.description);
-                });
-            });
             
             gallery.appendChild(card);
         }
 
-        // Load photos on page load
+        // Load message cards on page load
         function loadSavedPhotos() {
-            let photosLoaded = 0;
-            
-            // Use manual photos from the array
-            manualPhotos.forEach((photoUrl, index) => {
-                // Load any non-empty URL
-                if (photoUrl && photoUrl.trim() !== '') {
-                    createPhotoCard(photoUrl, index);
-                    photosLoaded++;
-                }
-            });
-            
-            // Show placeholders if no photos were loaded
-            if (photosLoaded === 0) {
-                createPlaceholders();
-            }
+            photoData.forEach((_, index) => createPhotoCard(index));
         }
 
-        // Create placeholder cards
-        function createPlaceholders() {
-            const gallery = document.getElementById('gallery');
-            for (let i = 0; i < 15; i++) {
-                const card = document.createElement('div');
-                card.className = 'photo-card placeholder';
-                card.innerHTML = `
-                    <div class="photo-wrapper">
-                        📷
-                    </div>
-                    <div class="photo-caption">
-                        <p>Photo Slot ${i + 1}</p>
-                        <div class="courtesy-text">Courtesy from Family ❤️</div>
-                    </div>
-                `;
-                gallery.appendChild(card);
-            }
-        }
-
-        // Load photos when page loads
+        // Load message cards when page loads
         window.addEventListener('load', function() {
             loadSavedPhotos();
         });
